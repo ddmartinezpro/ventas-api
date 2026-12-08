@@ -34,6 +34,16 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// Datos de prueba (solo en Development): "-- --seed" si la BD está vacía, "-- --reseed" para borrar y volver a sembrar.
+if (args.Contains("--seed") || args.Contains("--reseed"))
+{
+    if (!app.Environment.IsDevelopment())
+        throw new InvalidOperationException("El seeder solo se puede ejecutar en Development.");
+
+    await DevSeeder.RunAsync(app.Services, reseed: args.Contains("--reseed"));
+    return;
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
