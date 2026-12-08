@@ -1,0 +1,6 @@
+@VentasBack_HostAddress = http://localhost:5297
+
+GET {{VentasBack_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
