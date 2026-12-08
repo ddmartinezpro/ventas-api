@@ -501,7 +501,7 @@ La plantilla mantiene `Id` como campo estructurado, filtrable y buscable en el s
 Los tres ejercicios son independientes entre sí. El E1.1 sirve además para **calibrar el ritmo del nivel básico**: la revisión me dirá si el ritmo y el nivel de detalle de los siguientes módulos son los adecuados para ti o hay que ajustarlos.
 
 ### E1.1 · Diagnóstico — endpoint de información y middleware de tiempos
-**Tipo:** diagnóstico · **Rama:** `ej/E1.1-info-y-tiempos` · **Issue:** se crea en GitHub al empezar el módulo
+**Tipo:** diagnóstico · **Rama:** `ej/E1.1-info-y-tiempos` · **Issue:** [#1](https://github.com/ddmartinezpro/ventas-api/issues/1)
 
 **Ticket** (de Operaciones): «Cuando algo va mal en producción no sabemos qué versión está desplegada, ni cuánto tarda cada petición. Necesitamos un endpoint para consultar la versión y el entorno, y que cada respuesta nos diga cuánto ha tardado el servidor. Además queremos ver esos tiempos en los logs.»
 
@@ -526,7 +526,7 @@ Los tres ejercicios son independientes entre sí. El E1.1 sirve además para **c
 **Qué revisaré:** que la validación realmente impide el arranque (y cómo lo has probado), la posición del middleware y su justificación, que el log es estructurado, que la cabecera aparece también en respuestas de error y en los 404, que no hay secretos ni valores fijos en el código, y que el `.http` es útil para otra persona.
 
 ### E1.2 · Investigación — ciclos de vida de DI
-**Tipo:** investigación · **Rama:** `ej/E1.2-ciclos-de-vida-di` · **Issue:** se crea en GitHub al empezar el módulo
+**Tipo:** investigación · **Rama:** `ej/E1.2-ciclos-de-vida-di` · **Issue:** [#2](https://github.com/ddmartinezpro/ventas-api/issues/2)
 
 **Ticket** (del equipo): «En la revisión de código salió que nadie en el equipo tiene claro la diferencia real entre Singleton, Scoped y Transient. Antes de tocar nada más, necesitamos una demostración práctica con evidencias, y entender qué pasa si alguien mete un `DbContext` en un servicio equivocado.»
 
@@ -550,7 +550,7 @@ Los tres ejercicios son independientes entre sí. El E1.1 sirve además para **c
 **Qué revisaré:** que la tabla coincide con lo que el código haría realmente (puedo ejecutarlo), que las explicaciones son tuyas y precisas (no copiadas de la teoría), que el error pegado es el real, y que la solución con `IServiceScopeFactory` está bien razonada incluyendo cuándo **no** hace falta.
 
 ### E1.3 · CORS configurable por entorno
-**Tipo:** configuración · **Rama:** `ej/E1.3-cors-por-entorno` · **Issue:** se crea en GitHub al empezar el módulo
+**Tipo:** configuración · **Rama:** `ej/E1.3-cors-por-entorno` · **Issue:** [#3](https://github.com/ddmartinezpro/ventas-api/issues/3)
 
 **Ticket** (de Producto): «El front se publicará en https://ddmartinezpro.github.io y habrá dominios de previsualización. Hoy el origen permitido está escrito a mano en el código y cada cambio exige recompilar. Queremos configurarlo por entorno y que sea imposible desplegar sin él.»
 

@@ -104,9 +104,9 @@ Tickets como los que llegan en producción: solo el síntoma, sin la causa. Hay 
 | Ejercicio | Estado | Nota | Revisión |
 |---|---|---|---|
 | Nivel 0 · Puesta a punto | ✅ Hecho por Claude | — | — |
-| E1.1 · Endpoint de información y middleware de tiempos | ⬜ Pendiente | | |
-| E1.2 · Ciclos de vida de DI | ⬜ Pendiente | | |
-| E1.3 · CORS configurable por entorno | ⬜ Pendiente | | |
+| [E1.1](https://github.com/ddmartinezpro/ventas-api/issues/1) · Endpoint de información y middleware de tiempos | ⬜ Pendiente | | |
+| [E1.2](https://github.com/ddmartinezpro/ventas-api/issues/2) · Ciclos de vida de DI | ⬜ Pendiente | | |
+| [E1.3](https://github.com/ddmartinezpro/ventas-api/issues/3) · CORS configurable por entorno | ⬜ Pendiente | | |
 | E2.1 · Consultas SQL de negocio | ⬜ Pendiente | | |
 | E2.2 · SKU y stock mínimo | ⬜ Pendiente | | |
 | E3.1 · Catálogo modelo: TipoPagos | ⬜ Pendiente | | |
