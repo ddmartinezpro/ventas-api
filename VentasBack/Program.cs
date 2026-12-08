@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 using VentasBack.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+// Documento OpenAPI (JSON en /openapi/v1.json); la interfaz para probarlo es Scalar (/scalar).
+builder.Services.AddOpenApi();
 
 // La cadena de conexión NO se guarda en el repo: en desarrollo viene de user-secrets
 // y en producción de la variable de entorno ConnectionStrings__DefaultConnection.
@@ -35,8 +36,8 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseCors("AngularPolicy");

@@ -1,6 +1,103 @@
-@VentasBack_HostAddress = http://localhost:5297
+# Peticiones de prueba de la API. En Rider: botón ▶ junto a cada petición.
+# Arranca antes la API (perfil "http"). Documentación interactiva: http://localhost:5297/scalar
 
-GET {{VentasBack_HostAddress}}/weatherforecast/
-Accept: application/json
+@host = http://localhost:5297
+@api = {{host}}/api
 
-###
+### Contrato OpenAPI (JSON)
+GET {{host}}/openapi/v1.json
+
+### --- Catálogos -------------------------------------------------------------
+
+### Tipos de pago
+GET {{api}}/TipoPagos
+
+### Un tipo de pago
+GET {{api}}/TipoPagos/1
+
+### Crear tipo de pago
+POST {{api}}/TipoPagos
+Content-Type: application/json
+
+{
+  "tipoPagoNombre": "Bizum"
+}
+
+### Estados de venta
+GET {{api}}/EstadoVentas
+
+### Categorías de producto
+GET {{api}}/CategoriaProductos
+
+### Proveedores
+GET {{api}}/Proveedores
+
+### --- Productos -------------------------------------------------------------
+
+### Todos los productos (con proveedor y categoría)
+GET {{api}}/Productos
+
+### Un producto
+GET {{api}}/Productos/1
+
+### Crear producto
+POST {{api}}/Productos
+Content-Type: application/json
+
+{
+  "productoNombre": "Lámpara de escritorio Kora",
+  "descripcion": "Lámpara LED con brazo articulado",
+  "productoImg": "",
+  "cantidad": 20,
+  "precio": 18.50,
+  "precioVenta": 29.90,
+  "fechaAdquisicion": "2026-12-01T00:00:00Z",
+  "proveedorId": 1,
+  "categoriaProductoId": 3
+}
+
+### --- Ventas ----------------------------------------------------------------
+
+### Todas las ventas (¡son 20.000!)
+GET {{api}}/Ventas
+
+### Una venta
+GET {{api}}/Ventas/1
+
+### Crear venta
+POST {{api}}/Ventas
+Content-Type: application/json
+
+{
+  "beneficiarioNombre": "Ana Torres",
+  "beneficiarioTelefono": "600 123 456",
+  "beneficiarioDireccion": "",
+  "productoId": 1,
+  "cantidadVenta": 1,
+  "conDomicilio": false,
+  "estadoVentaId": 1,
+  "fechaVenta": "2026-12-08T10:00:00Z",
+  "fechaPago": null,
+  "fechaLiquidacion": null,
+  "tipoPagoId": 1
+}
+
+### --- Usuarios (archivos) ---------------------------------------------------
+
+### Usuarios con sus adjuntos
+GET {{api}}/Usuarios
+
+### Crear usuario con avatar (multipart/form-data). Cambia la ruta del archivo por una tuya.
+POST {{api}}/Usuarios
+Content-Type: multipart/form-data; boundary=limite
+
+--limite
+Content-Disposition: form-data; name="Nombre"
+
+Usuario de prueba
+--limite
+Content-Disposition: form-data; name="Avatar"; filename="avatar.png"
+Content-Type: image/png
+
+< ./ruta/a/tu/avatar.png
+--limite--
